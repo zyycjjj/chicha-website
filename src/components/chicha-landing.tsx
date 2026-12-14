@@ -27,7 +27,7 @@ import { businessRoutes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  ["Merchants", "#merchants"],
+  // ["Merchants", "#merchants"],
   ["Users", "#users"],
   ["Partners", "#partners"],
   ["Token", "#token"],
