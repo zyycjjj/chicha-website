@@ -8,7 +8,7 @@ import {
   Nfc,
   Menu,
   Send,
-  Store,
+  // Store,
   UserRound,
   UsersRound,
   WalletCards,
@@ -43,6 +43,7 @@ const roleCards = [
     icon: UserRound,
     tone: "purple",
   },
+  /*
   {
     title: "For Merchants",
     copy: "Accept stablecoin payments online or in person.",
@@ -51,6 +52,7 @@ const roleCards = [
     icon: Store,
     tone: "cyan",
   },
+  */
   {
     title: "For Partners",
     copy: "Help expand stablecoin payment access in your market.",
@@ -229,7 +231,7 @@ function Hero() {
             <div className="flex flex-wrap gap-x-5 gap-y-2 sm:ml-2">
               {[
                 ["For Users", "#users"],
-                ["For Merchants", "#merchants"],
+                // ["For Merchants", "#merchants"],
                 ["Become a Partner", "#partners"],
               ].map(([label, href]) => (
                 <a
@@ -298,11 +300,8 @@ function RoleCard({ item }: { item: (typeof roleCards)[number] }) {
       <div
         className={cn(
           "flex h-11 w-11 items-center justify-center rounded-md",
-          item.tone === "cyan"
-            ? "bg-cyan/10 text-cyan"
-            : item.tone === "gold"
-              ? "bg-token/10 text-token"
-              : "bg-primary/15 text-primary",
+          /* item.tone === "cyan" ? "bg-cyan/10 text-cyan" : */
+          item.tone === "gold" ? "bg-token/10 text-token" : "bg-primary/15 text-primary",
         )}
       >
         {Icon ? (
@@ -330,7 +329,7 @@ function Roles() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Eyebrow>Choose your role</Eyebrow>
         <h2 className="section-title">Where do you fit?</h2>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           {roleCards.map((item) => (
             <RoleCard key={item.title} item={item} />
           ))}
@@ -670,6 +669,7 @@ export function ChiChaLanding() {
       <main>
         <Hero />
         <Roles />
+        {/*
         <FeatureSection
           id="merchants"
           eyebrow="For merchants"
@@ -687,6 +687,7 @@ export function ChiChaLanding() {
           visual="merchant"
           reverse
         />
+        */}
         <FeatureSection
           id="users"
           eyebrow="For users"
