@@ -1,16 +1,18 @@
 const trimTrailingSlash = (value: string) => value.replace(/\/+$/, "");
 
 const appBaseUrl = trimTrailingSlash(import.meta.env.VITE_APP_BASE_URL || "");
-const merchantBaseUrl = trimTrailingSlash(import.meta.env.VITE_MERCHANT_BASE_URL || "");
+// const merchantBaseUrl = trimTrailingSlash(import.meta.env.VITE_MERCHANT_BASE_URL || "");
 export const publicSiteUrl = trimTrailingSlash(import.meta.env.VITE_SITE_URL || "");
 
 function app(path: string) {
   return appBaseUrl ? `${appBaseUrl}${path}` : "#entrances";
 }
 
+/*
 function merchant(path = "") {
   return merchantBaseUrl ? `${merchantBaseUrl}${path}` : "#entrances";
 }
+*/
 
 /** All business-system URLs live here; components must not embed environment domains. */
 export const businessRoutes = {
@@ -21,11 +23,13 @@ export const businessRoutes = {
     wallet: app("/home"),
     card: app("/card"),
   },
+  /*
   merchant: {
     portal: merchant(),
     login: merchant("/login"),
     register: merchant("/register"),
   },
+  */
   contact: "mailto:team@chicha.io",
   legal: {
     terms: "/terms",

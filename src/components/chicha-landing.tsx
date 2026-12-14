@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+// import { useEffect } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
-  Building2,
+  // Building2,
   Check,
   ChevronRight,
   Nfc,
@@ -10,15 +11,15 @@ import {
   Send,
   // Store,
   UserRound,
-  UsersRound,
+  // UsersRound,
   WalletCards,
   X,
 } from "lucide-react";
 
-import heroProductsAsset from "@/assets/chicha-hero-scene.png";
+import heroProductsAsset from "@/assets/chicha-payment-visual.jpg";
 import usersProductsAsset from "@/assets/chicha-users-scene.png";
-import merchantTapToPayAsset from "@/assets/chicha-merchant-tap-to-pay.png";
-import partnerStoreAsset from "@/assets/chicha-partner-retail-2.png";
+// import merchantTapToPayAsset from "@/assets/chicha-merchant-tap-to-pay.png";
+// import partnerStoreAsset from "@/assets/chicha-partner-retail-2.png";
 import wordmarkAsset from "@/assets/chicha-wordmark-dark.png";
 import cMarkAsset from "@/assets/chicha-c-mark-dark.png";
 import tokenMarkAsset from "@/assets/chi-token-icon.png";
@@ -29,7 +30,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   // ["Merchants", "#merchants"],
   ["Users", "#users"],
-  ["Partners", "#partners"],
+  // ["Partners", "#partners"],
   ["Token", "#token"],
   ["News", "#news"],
 ] as const;
@@ -53,6 +54,7 @@ const roleCards = [
     tone: "cyan",
   },
   */
+  /*
   {
     title: "For Partners",
     copy: "Help expand stablecoin payment access in your market.",
@@ -61,6 +63,7 @@ const roleCards = [
     icon: UsersRound,
     tone: "purple",
   },
+  */
   {
     title: "Token & Ecosystem",
     copy: "Learn how $CHI connects participation, access, and ecosystem alignment.",
@@ -87,6 +90,8 @@ function Brand({ placement = "header" }: { placement?: "header" | "footer" }) {
   );
 }
 
+// The header only needs scroll tracking when the merchant section is available.
+/*
 const landingSectionIds = [
   "top",
   "roles",
@@ -100,7 +105,7 @@ const landingSectionIds = [
 
 type LandingSectionId = (typeof landingSectionIds)[number];
 
-/** Tracks the landing section currently under the fixed header (scroll-spy). */
+// Tracks the landing section currently under the fixed header.
 function useActiveSection(): LandingSectionId {
   const [active, setActive] = useState<LandingSectionId>("top");
   useEffect(() => {
@@ -124,9 +129,11 @@ function useActiveSection(): LandingSectionId {
   }, []);
   return active;
 }
+*/
 
 function Header() {
   const [open, setOpen] = useState(false);
+  /*
   const activeSection = useActiveSection();
   // Merchant context: while the merchants section is the current hotspot,
   // header CTAs route to the merchant portal; otherwise they keep the wallet routes.
@@ -135,6 +142,8 @@ function Header() {
   const registerHref = merchantContext
     ? businessRoutes.merchant.register
     : businessRoutes.app.register;
+  */
+  const { login: loginHref, register: registerHref } = businessRoutes.app;
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto grid h-18 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center px-5 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:px-10">
@@ -216,11 +225,10 @@ function Hero() {
             <span className="text-gradient">stablecoin payments.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base font-medium leading-6 text-foreground sm:text-lg">
-            Send it. Spend it. Get paid with it.
+            Send it. Spend it.
           </p>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            ChiCha helps users, merchants, and partners use stablecoins for real payment activity
-            through non-custodial wallet flows.
+            Manage your stablecoins and make everyday payments with ChiCha’s non-custodial wallet.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button variant="hero" size="lg" asChild>
@@ -232,7 +240,7 @@ function Hero() {
               {[
                 ["For Users", "#users"],
                 // ["For Merchants", "#merchants"],
-                ["Become a Partner", "#partners"],
+                // ["Become a Partner", "#partners"],
               ].map(([label, href]) => (
                 <a
                   key={label}
@@ -256,12 +264,11 @@ function Hero() {
           <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-border/70 bg-card/30 shadow-2xl">
             <img
               src={heroProductsAsset}
-              alt="ChiCha wallet, UCard, and Tap to Pay payment products"
-              className="h-full w-full object-cover object-[80%_center]"
-              width={1536}
-              height={1024}
+              alt="A mobile wallet and payment card"
+              className="h-full w-full object-cover object-center"
+              width={1408}
+              height={1104}
             />
-            <div className="pointer-events-none absolute left-[21%] right-[55%] top-[59%] h-[8%] rounded-md backdrop-blur-[7px]" />
             <div className="absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
             <img
               src={cMarkAsset}
@@ -329,7 +336,7 @@ function Roles() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Eyebrow>Choose your role</Eyebrow>
         <h2 className="section-title">Where do you fit?</h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {roleCards.map((item) => (
             <RoleCard key={item.title} item={item} />
           ))}
@@ -346,6 +353,7 @@ type FeatureProps = {
   copy: string;
   bullets: string[];
   cta: string;
+  href: string;
   ctaVariant?: "glass" | "hero";
   icon: LucideIcon;
   visual: "wallet" | "merchant" | "partner";
@@ -353,13 +361,14 @@ type FeatureProps = {
   note?: string;
 };
 
-/** Merchant promo video, dropped in public/videos/; falls back to the static image if missing. */
+// Merchant promo video and fallback image.
+/*
 const merchantPromoVideoSrc = "/videos/merchant-promo-en.mp4";
 
 function MerchantVisual() {
   const [videoFailed, setVideoFailed] = useState(false);
   return (
-    /* Portrait frame sized to the 9:16 promo, so the video fills it edge to edge. */
+    // Portrait frame sized to the 9:16 promo, so the video fills it edge to edge.
     <div className="flex justify-center">
       <div className="relative aspect-[9/16] h-[27rem] overflow-hidden rounded-2xl border border-border bg-card sm:h-[32rem]">
         {videoFailed ? (
@@ -388,6 +397,7 @@ function MerchantVisual() {
     </div>
   );
 }
+*/
 
 function ProductVisual({ visual }: { visual: FeatureProps["visual"] }) {
   if (visual === "wallet")
@@ -403,6 +413,7 @@ function ProductVisual({ visual }: { visual: FeatureProps["visual"] }) {
         />
       </div>
     );
+  /*
   if (visual === "merchant") return <MerchantVisual />;
   return (
     <div className="visual-stage p-0">
@@ -416,6 +427,8 @@ function ProductVisual({ visual }: { visual: FeatureProps["visual"] }) {
       />
     </div>
   );
+  */
+  return null;
 }
 
 function FeatureSection(props: FeatureProps) {
@@ -440,15 +453,7 @@ function FeatureSection(props: FeatureProps) {
             ))}
           </ul>
           <Button variant={props.ctaVariant ?? "glass"} size="lg" className="mt-9" asChild>
-            <a
-              href={
-                props.id === "users"
-                  ? businessRoutes.app.wallet
-                  : props.id === "merchants"
-                    ? businessRoutes.merchant.portal
-                    : businessRoutes.contact
-              }
-            >
+            <a href={props.href}>
               <Icon />
               {props.cta}
             </a>
@@ -515,6 +520,7 @@ function TokenSection() {
 
 const entrances = [
   ["User Login", "Open your wallet", UserRound, false, businessRoutes.app.login],
+  /*
   [
     "Merchant Login",
     "Manage your payment activity",
@@ -523,6 +529,7 @@ const entrances = [
     businessRoutes.merchant.portal,
   ],
   ["Partner Application", "Apply to join the network", UsersRound, false, businessRoutes.contact],
+  */
   ["Token Information", "Token updates coming soon", null, true, null],
 ] as const;
 
@@ -532,25 +539,25 @@ function Entrances() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Eyebrow>Quick access</Eyebrow>
         <h2 className="section-title">Know where you're going? Jump right in.</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {entrances.map(([title, copy, Icon, token, href]) => {
             const content = (
               <>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-primary">
-                {token ? (
-                  <img
-                    src={tokenMarkAsset}
-                    alt="$CHI"
-                    className="h-8 w-8 rounded-full object-contain"
-                  />
-                ) : Icon ? (
-                  <Icon />
-                ) : null}
-              </div>
-              <div className="min-w-0">
-                <p className="text-base font-medium leading-6 text-foreground">{title}</p>
-                <p className="mt-1 text-sm leading-5 text-muted-foreground">{copy}</p>
-              </div>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-primary">
+                  {token ? (
+                    <img
+                      src={tokenMarkAsset}
+                      alt="$CHI"
+                      className="h-8 w-8 rounded-full object-contain"
+                    />
+                  ) : Icon ? (
+                    <Icon />
+                  ) : null}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-base font-medium leading-6 text-foreground">{title}</p>
+                  <p className="mt-1 text-sm leading-5 text-muted-foreground">{copy}</p>
+                </div>
                 {href ? (
                   <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-cyan" />
                 ) : (
@@ -591,14 +598,14 @@ function Footer() {
   const columns = {
     Products: [
       ["UCard", businessRoutes.app.card],
-      ["QRush", businessRoutes.merchant.portal],
-      ["Tap to Pay", businessRoutes.merchant.portal],
+      // ["QRush", businessRoutes.merchant.portal],
+      // ["Tap to Pay", businessRoutes.merchant.portal],
       ["Genie", businessRoutes.app.home],
     ],
     Company: [
       ["About", "#top"],
       ["News", businessRoutes.contact],
-      ["Partnerships", "#partners"],
+      // ["Partnerships", "#partners"],
       ["Careers", businessRoutes.contact],
       ["Whitepaper", businessRoutes.whitepaper],
     ],
@@ -682,6 +689,7 @@ export function ChiChaLanding() {
             "Manage payment activity",
           ]}
           cta="Explore Merchant Tools"
+          href={businessRoutes.merchant.portal}
           ctaVariant="hero"
           icon={Store}
           visual="merchant"
@@ -692,18 +700,19 @@ export function ChiChaLanding() {
           id="users"
           eyebrow="For users"
           title="Use stablecoins for everyday payment activity."
-          copy="ChiCha gives users a simple way to prepare, spend, pay, and manage supported stablecoin activity through ChiCha Wallet, UCard, Tap to Pay, and Genie."
+          copy="Manage your stablecoins in ChiCha Wallet, use UCard for everyday purchases, and get account help from Genie."
           bullets={[
             "Keep supported stablecoins ready in your wallet",
             "Use UCard for supported spend flows",
-            "Tap to pay with your wallet where supported",
-            "Pay supported payment requests from your wallet",
+            "Send and receive stablecoins from your wallet",
             "Use Genie for safety and account assistance",
           ]}
           cta="Explore User Tools"
+          href={businessRoutes.app.wallet}
           icon={WalletCards}
           visual="wallet"
         />
+        {/*
         <FeatureSection
           id="partners"
           eyebrow="For partners"
@@ -716,11 +725,13 @@ export function ChiChaLanding() {
             "Ecosystem participation, subject to policy",
           ]}
           cta="Become a Partner"
+          href={businessRoutes.contact}
           icon={UsersRound}
           visual="partner"
           note="For partners, agents, and ambassadors."
           reverse
         />
+        */}
         <TokenSection />
         <Entrances />
       </main>
