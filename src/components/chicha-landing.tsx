@@ -24,6 +24,7 @@ import wordmarkAsset from "@/assets/chicha-wordmark-dark.png";
 import cMarkAsset from "@/assets/chicha-c-mark-dark.png";
 import tokenMarkAsset from "@/assets/chi-token-icon.png";
 import { Button } from "@/components/ui/button";
+import { AmbassadorSection, RewardSection } from "@/components/community-sections";
 import { businessRoutes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 
@@ -31,14 +32,15 @@ const navLinks = [
   // ["Merchants", "#merchants"],
   ["Users", "#users"],
   // ["Partners", "#partners"],
-  ["Token", "#token"],
+  ["Ambassador", "#ambassador"],
+  ["Reward", "#reward"],
   ["News", "#news"],
 ] as const;
 
 const roleCards = [
   {
     title: "For Users",
-    copy: "Use stablecoins for supported payment activity.",
+    copy: "Send and trade crypto, explore DeFi, and get your uCard with Chicha.",
     cta: "Get Started as User",
     href: businessRoutes.app.register,
     icon: UserRound,
@@ -219,16 +221,14 @@ function Hero() {
       <div className="hero-glow absolute inset-0" />
       <div className="relative mx-auto grid min-h-[690px] max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
         <div className="z-10 max-w-3xl">
-          <Eyebrow>Web3 payment infrastructure</Eyebrow>
-          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] text-foreground sm:text-6xl lg:text-7xl">
-            Web3 payment infrastructure for{" "}
-            <span className="text-gradient">stablecoin payments.</span>
+          <h1 className="max-w-3xl text-balance text-[clamp(1.75rem,8.5vw,3.5rem)] font-semibold leading-[1.1] text-foreground lg:text-[clamp(2.625rem,4.25vw,3.625rem)]">
+            Chicha is your personal{" "}
+            <span className="text-gradient whitespace-nowrap">AI assistant</span> for managing{" "}
+            <span className="whitespace-nowrap">your crypto.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base font-medium leading-6 text-foreground sm:text-lg">
-            Send it. Spend it.
-          </p>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Manage your stablecoins and make everyday payments with ChiCha’s non-custodial wallet.
+          <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            Whether you want to trade, send, make payments, or explore DeFi, you can rely on Chicha
+            to handle it all for you.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button variant="hero" size="lg" asChild>
@@ -252,11 +252,11 @@ function Hero() {
               ))}
             </div>
           </div>
-          <div className="mt-16 flex items-center gap-4 text-xs uppercase text-muted-foreground">
-            <span>Non-custodial.</span>
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            <span>Wallet-native.</span>
-            <span className="h-1 w-1 rounded-full bg-cyan" />
+          <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs uppercase text-muted-foreground sm:mt-16 sm:gap-x-4">
+            <span className="whitespace-nowrap">Non-custodial.</span>
+            <span className="size-1 rounded-full bg-primary" />
+            <span className="whitespace-nowrap">Wallet-native.</span>
+            <span className="hidden size-1 rounded-full bg-cyan sm:block" />
             <span>Built for real payment usage.</span>
           </div>
         </div>
@@ -279,7 +279,7 @@ function Hero() {
           <div className="absolute bottom-5 left-5 right-5 grid grid-cols-[minmax(0,1fr)_auto] items-center rounded-lg border border-border bg-background/70 p-4 backdrop-blur-xl sm:bottom-8 sm:left-8 sm:right-8">
             <div className="min-w-0">
               <p className="text-xs text-muted-foreground">Payment activity</p>
-              <p className="mt-1 truncate text-sm font-medium text-foreground">
+              <p className="mt-1 text-sm font-medium text-foreground">
                 Wallet-native. Non-custodial.
               </p>
             </div>
@@ -348,7 +348,7 @@ function Roles() {
 
 type FeatureProps = {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   copy: string;
   bullets: string[];
@@ -434,11 +434,11 @@ function ProductVisual({ visual }: { visual: FeatureProps["visual"] }) {
 function FeatureSection(props: FeatureProps) {
   const Icon = props.icon;
   return (
-    <section id={props.id} className="section-shell border-t border-border/60">
+    <section id={props.id} className="section-shell scroll-mt-18 border-t border-border/60">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-24 lg:px-10">
         <div className={cn(props.reverse && "lg:order-2")}>
-          <Eyebrow>{props.eyebrow}</Eyebrow>
-          <h2 className="section-title">{props.title}</h2>
+          {props.eyebrow && <Eyebrow>{props.eyebrow}</Eyebrow>}
+          <h2 className="section-title text-balance">{props.title}</h2>
           <p className="mt-6 max-w-xl text-[1.0625rem] leading-8 text-muted-foreground">
             {props.copy}
           </p>
@@ -698,14 +698,13 @@ export function ChiChaLanding() {
         */}
         <FeatureSection
           id="users"
-          eyebrow="For users"
-          title="Use stablecoins for everyday payment activity."
-          copy="Manage your stablecoins in ChiCha Wallet, use UCard for everyday purchases, and get account help from Genie."
+          title="Use Chicha as your personal AI crypto agent."
+          copy="You can:"
           bullets={[
-            "Keep supported stablecoins ready in your wallet",
-            "Use UCard for supported spend flows",
-            "Send and receive stablecoins from your wallet",
-            "Use Genie for safety and account assistance",
+            "Send crypto effortlessly",
+            "Trade crypto seamlessly",
+            "Navigate DeFi with ease",
+            "Even get your uCard",
           ]}
           cta="Explore User Tools"
           href={businessRoutes.app.wallet}
@@ -733,6 +732,8 @@ export function ChiChaLanding() {
         />
         */}
         <TokenSection />
+        <AmbassadorSection />
+        <RewardSection />
         <Entrances />
       </main>
       <Footer />

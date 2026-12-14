@@ -20,6 +20,7 @@ export const businessRoutes = {
     home: app("/home"),
     login: app("/login"),
     register: app("/register"),
+    ambassador: app(`/login?redirect=${encodeURIComponent("/ad/ambassador-apply")}`),
     wallet: app("/home"),
     card: app("/card"),
   },
