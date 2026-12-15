@@ -42,5 +42,5 @@ export const businessRoutes = {
     telegram: "https://t.me/Chicha_ai_Official",
     supportTelegram: "https://t.me/Chicha_ai_Official",
   },
-  whitepaper: "https://chicha.gitbook.io/chicha-whitepaper",
+  // whitepaper: "https://chicha.gitbook.io/chicha-whitepaper",
 } as const;

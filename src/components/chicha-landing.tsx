@@ -22,7 +22,7 @@ import usersProductsAsset from "@/assets/chicha-users-scene.png";
 // import partnerStoreAsset from "@/assets/chicha-partner-retail-2.png";
 import wordmarkAsset from "@/assets/chicha-wordmark-dark.png";
 import cMarkAsset from "@/assets/chicha-c-mark-dark.png";
-import tokenMarkAsset from "@/assets/chi-token-icon.png";
+// import tokenMarkAsset from "@/assets/chi-token-icon.png";
 import { Button } from "@/components/ui/button";
 import { AmbassadorSection, RewardSection } from "@/components/community-sections";
 import { businessRoutes } from "@/config/routes";
@@ -66,6 +66,7 @@ const roleCards = [
     tone: "purple",
   },
   */
+  /*
   {
     title: "Token & Ecosystem",
     copy: "Learn how $CHI connects participation, access, and ecosystem alignment.",
@@ -75,6 +76,7 @@ const roleCards = [
     tone: "gold",
     secondary: true,
   },
+  */
 ] as const;
 
 function Brand({ placement = "header" }: { placement?: "header" | "footer" }) {
@@ -299,23 +301,22 @@ function RoleCard({ item }: { item: (typeof roleCards)[number] }) {
     <article
       className={cn(
         "group flex min-h-72 flex-col rounded-xl border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7",
-        "secondary" in item
-          ? "border-border/70 bg-card/35 hover:border-token/40"
-          : "border-border bg-card/65 hover:border-primary/50 hover:shadow-glow-soft",
+        /* "secondary" in item ? "border-border/70 bg-card/35 hover:border-token/40" : */
+        "border-border bg-card/65 hover:border-primary/50 hover:shadow-glow-soft",
       )}
     >
       <div
         className={cn(
           "flex h-11 w-11 items-center justify-center rounded-md",
           /* item.tone === "cyan" ? "bg-cyan/10 text-cyan" : */
-          item.tone === "gold" ? "bg-token/10 text-token" : "bg-primary/15 text-primary",
+          /* item.tone === "gold" ? "bg-token/10 text-token" : */
+          "bg-primary/15 text-primary",
         )}
       >
-        {Icon ? (
-          <Icon />
-        ) : (
+        {Icon && <Icon />}
+        {/* {!Icon && (
           <img src={tokenMarkAsset} alt="$CHI" className="h-9 w-9 rounded-full object-contain" />
-        )}
+        )} */}
       </div>
       <h3 className="mt-7 text-xl font-semibold text-foreground">{item.title}</h3>
       <p className="mt-3 text-base leading-7 text-muted-foreground">{item.copy}</p>
@@ -336,7 +337,7 @@ function Roles() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Eyebrow>Choose your role</Eyebrow>
         <h2 className="section-title">Where do you fit?</h2>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-4">
           {roleCards.map((item) => (
             <RoleCard key={item.title} item={item} />
           ))}
@@ -468,6 +469,7 @@ function FeatureSection(props: FeatureProps) {
   );
 }
 
+/*
 function TokenSection() {
   return (
     <section id="token" className="section-shell border-y border-border/60 bg-card/20">
@@ -517,6 +519,7 @@ function TokenSection() {
     </section>
   );
 }
+*/
 
 const entrances = [
   ["User Login", "Open your wallet", UserRound, false, businessRoutes.app.login],
@@ -530,7 +533,7 @@ const entrances = [
   ],
   ["Partner Application", "Apply to join the network", UsersRound, false, businessRoutes.contact],
   */
-  ["Token Information", "Token updates coming soon", null, true, null],
+  // ["Token Information", "Token updates coming soon", null, true, null],
 ] as const;
 
 function Entrances() {
@@ -539,20 +542,19 @@ function Entrances() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Eyebrow>Quick access</Eyebrow>
         <h2 className="section-title">Know where you're going? Jump right in.</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {entrances.map(([title, copy, Icon, token, href]) => {
+        <div className="mt-10 grid gap-4">
+          {entrances.map(([title, copy, Icon, , href]) => {
             const content = (
               <>
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-primary">
-                  {token ? (
+                  {Icon && <Icon />}
+                  {/* {token && (
                     <img
                       src={tokenMarkAsset}
                       alt="$CHI"
                       className="h-8 w-8 rounded-full object-contain"
                     />
-                  ) : Icon ? (
-                    <Icon />
-                  ) : null}
+                  )} */}
                 </div>
                 <div className="min-w-0">
                   <p className="text-base font-medium leading-6 text-foreground">{title}</p>
@@ -607,7 +609,7 @@ function Footer() {
       ["News", businessRoutes.contact],
       // ["Partnerships", "#partners"],
       ["Careers", businessRoutes.contact],
-      ["Whitepaper", businessRoutes.whitepaper],
+      // ["Whitepaper", businessRoutes.whitepaper],
     ],
     Support: [
       ["Contact Us", businessRoutes.contact],
@@ -731,7 +733,7 @@ export function ChiChaLanding() {
           reverse
         />
         */}
-        <TokenSection />
+        {/* <TokenSection /> */}
         <AmbassadorSection />
         <RewardSection />
         <Entrances />
